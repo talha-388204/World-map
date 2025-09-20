@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  text-align: center;
+  background: #f4f4f4;
+  color: #222;
+}
+
+h1 {
+  margin: 10px;
+}
+
+#map {
+  height: 90vh;
+  width: 100%;
+  transition: filter 0.3s;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.leaflet-popup-content {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #222;
+  text-shadow: 0 1px 2px #fff, 0 0 2px #fff;
+}
+
+.leaflet-container {
+  font-size: 1.1em;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.leaflet-control {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+#sidebar {
+  position: absolute;
+  top: 60px;
+  left: 10px;
+  background: white;
+  color: #222;
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  z-index: 1000;
+  min-width: 200px;
+  font-size: 15px;
+  text-align: left;
+}
+
+body.dark {
+  background: #121212;
+  color: #f4f4f4;
+}
+body.dark #sidebar {
+  background: #23232b;
+  color: #f4f4f4;
+}
+body.dark #map {
+  filter: invert(90%) hue-rotate(180deg);
+}

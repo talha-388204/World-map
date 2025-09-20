@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Map App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"
+  />
+  <!-- Leaflet Routing Machine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+  <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+</head>
+<body>
+  <button id="darkModeBtn" onclick="toggleDarkMode()" style="position:absolute;top:10px;right:10px;z-index:1100;">� Toggle Dark Mode</button>
+    <button id="routeBtn" style="position:absolute;top:50px;right:10px;z-index:1100;">🛣️ Route Mode</button>
+  <div id="sidebar">Click on map to measure distance</div>
+  <button id="sharePinsBtn" style="position:absolute;top:90px;right:10px;z-index:1100;">🔗 Share My Pins</button>
+    <h1>🌍 World Map by talha</h1>
+  <div id="map"></div>
+  <script src="script.js"></script>
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      // Save preference
+      if(document.body.classList.contains("dark")) {
+        localStorage.setItem("darkMode", "1");
+      } else {
+        localStorage.removeItem("darkMode");
+      }
+    }
+    // On load, restore dark mode
+    if(localStorage.getItem("darkMode")) document.body.classList.add("dark");
+  </script>
+</body>
+</html>
